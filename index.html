@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fynor Code: Kurumsal Dijital Çözümler</title>
+    <!-- Tailwind CSS Yükleniyor -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /*
+        ========================================
+        1. TEMEL STİLLER (VARSAYILAN: MAVİ & BEYAZ)
+        ========================================
+        */
+        :root {
+            /* Light Mode Variables */
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F8F9FA;
+            --bg-card: #FFFFFF;
+            --text-primary: #333333;
+            --text-secondary: #6B7280;
+            --accent-color: #1877F2; /* Corporate Blue */
+            --accent-hover: #1562C7;
+            --border-color: #E5E7EB;
+        }
+
+        /* Temel Uygulama Stilleri */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            scroll-behavior: smooth;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        .text-corporate-accent { color: var(--accent-color); }
+        .bg-corporate-accent { background-color: var(--accent-color); color: white; }
+        .hover-corporate-accent:hover { background-color: var(--accent-hover); }
+        
+        .section-secondary-bg { 
+            background-color: var(--bg-secondary); 
+            transition: background-color 0.4s ease;
+        }
+
+        /* Kart Stili */
+        .section-card {
+            background-color: var(--bg-card);
+            border-radius: 1rem; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            border: 1px solid var(--border-color); 
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-8px); 
+            box-shadow: 0 15px 30px rgba(24, 119, 242, 0.2); 
+            border-color: var(--accent-color); 
+        }
+
+        /* Hero ve Ayırıcı */
+        .hero-bg {
+            background-color: var(--bg-secondary);
+            background-image: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            transition: all 0.4s ease;
+        }
+        .angled-divider {
+            position: relative;
+            height: 60px;
+            background-color: var(--bg-secondary);
+            transform: skewY(-2deg);
+            transform-origin: top left;
+            margin-top: -60px;
+            z-index: 10;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.4s ease;
+        }
+        @media (max-width: 768px) {
+            .angled-divider {
+                transform: skewY(-1deg);
+                margin-top: -30px;
+                height: 30px;
+            }
+        }
+        
+        /*
+        ========================================
+        2. DARK MODE (SIYAH MOD) OVERRIDES
+        ========================================
+        */
+        body.dark-mode {
+            /* Dark Mode Variables */
+            --bg-primary: #121212; /* Near Black */
+            --bg-secondary: #1F1F1F; /* Darker Gray */
+            --bg-card: #1F1F1F;
+            --text-primary: #E0E0E0; /* Off-White */
+            --text-secondary: #A0A0A0;
+            --accent-color: #00FFFF; /* Electric Cyan */
+            --accent-hover: #00CCCC;
+            --border-color: #333333;
+        }
+
+        body.dark-mode .section-card {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); 
+        }
+        body.dark-mode .section-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.2); 
+            border-color: var(--accent-color);
+        }
+        body.dark-mode .angled-divider {
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+        }
+        body.dark-mode .text-red-600 { /* Negatif liste öğeleri için */
+             color: #F87171; /* Koyu zeminde daha görünür kırmızı */
+        }
+
+    </style>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar: Dinamik Arka Plan ve Kenarlık -->
+    <nav id="navbar" class="sticky top-0 z-50 shadow-md transition duration-400"
+         style="background-color: var(--bg-card); border-bottom: 1px solid var(--border-color);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mr-3 lucide lucide-bar-chart-3"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    <span class="text-3xl font-extrabold" style="color: var(--text-primary);">
+                        <span class="text-corporate-accent">Fynor</span> CODE
+                    </span>
+                </div>
+                
+                <!-- Navigasyon ve Butonlar -->
+                <div class="flex items-center space-x-6">
+                    <!-- Navigasyon Linkleri (Sadece Desktop) -->
+                    <div class="hidden md:flex space-x-8 text-lg font-semibold">
+                        <a href="#anasayfa" class="text-gray-600 hover:text-corporate-accent transition duration-150" style="color: var(--text-secondary); hover-color: var(--accent-color);">Anasayfa</a>
+                        <a href="#hizmetler" class="text-gray-600 hover:text-corporate-accent transition duration-150" style="color: var(--text-secondary); hover-color: var(--accent-color);">Hizmetler</a>
+                        <a href="#fiyatlandirma" class="text-gray-600 hover:text-corporate-accent transition duration-150" style="color: var(--text-secondary); hover-color: var(--accent-color);">Fiyatlandırma</a>
+                        <a href="#nedenbiz" class="text-gray-600 hover:text-corporate-accent transition duration-150" style="color: var(--text-secondary); hover-color: var(--accent-color);">Neden Biz?</a>
+                        <a href="#iletisim" class="text-gray-600 hover:text-corporate-accent transition duration-150" style="color: var(--text-secondary); hover-color: var(--accent-color);">İletişim</a>
+                    </div>
+                    
+                    <!-- Discord CTA Butonu -->
+                    <a href="https://discord.gg/XJ249vBUBZ" target="_blank" class="bg-corporate-accent text-white px-5 py-2 rounded-lg text-md font-extrabold hover-corporate-accent transition duration-150 shadow-lg" style="color: white; background-color: var(--accent-color);">DISCORD LINK</a>
+                    
+                    <!-- Tema Değiştirme Butonu -->
+                    <button id="theme-toggle" class="p-2 rounded-full transition duration-300 hover:bg-gray-200 dark:hover:bg-gray-800" 
+                            style="color: var(--accent-color);">
+                        <!-- Başlangıçta Işık Modu Simgesi -->
+                         <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                         <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun hidden"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+                    </button>
+                    
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-0">
+        
+        <!-- Hero Section: Dinamik Zemin -->
+        <section id="anasayf" class="hero-bg text-center py-28 md:py-48 relative z-20">
+            <div class="max-w-5xl mx-auto px-4">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight uppercase" style="color: var(--text-primary);">
+                    İŞİNİZİ <span class="text-corporate-accent">KURUMSAL STANDARTLARA</span> TAŞIYIN
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto font-normal" style="color: var(--text-secondary);">
+                    Oyun Projeleri için **Resmi Web Geliştirme, Gelişmiş Otomasyon ve Kurumsal Kimlik** Çözümleri.
+                </p>
+                <p class="text-lg mb-10 max-w-2xl mx-auto" style="color: var(--text-secondary);">
+                    Markanızın ciddiyetini yansıtan, güvenilir ve yüksek performanslı dijital altyapınızı kuruyoruz.
+                </p>
+
+                <!-- CTA Butonları -->
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="#iletisim" class="btn-cta bg-corporate-accent text-white text-xl py-4 px-10 rounded-lg hover-corporate-accent shadow-lg shadow-corporate-accent/30" style="background-color: var(--accent-color); color: var(--bg-primary);">
+                        PROJE BAŞVURUSU YAP
+                    </a>
+                    <a href="#hizmetler" class="btn-cta text-xl py-4 px-10 rounded-lg transition duration-300" 
+                       style="border: 1px solid var(--border-color); color: var(--text-primary); background-color: var(--bg-card);">
+                        HİZMETLERİMİZ
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- AÇILI BÖLÜCÜ: Dinamik Arka Plan -->
+        <div class="angled-divider"></div>
+        
+        <!-- Hizmetler Section: Dinamik Zemin -->
+        <section id="hizmetler" class="py-20 md:py-32 section-secondary-bg relative z-10">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-base font-bold text-center mb-2 text-corporate-accent uppercase tracking-widest">Çözümlerimiz</h2>
+                <h3 class="text-4xl md:text-5xl font-extrabold text-center mb-16" style="color: var(--text-primary);">
+                    TEMEL UZMANLIK ALANLARI
+                </h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    
+                    <!-- Hizmet 1: Web Sitesi Tasarımı -->
+                    <div class="section-card p-6 md:p-8">
+                        <div class="text-corporate-accent mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-laptop"><path d="M20 7H4"/><path d="M22 17H2"/><path d="M22 17V8a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9h20z"/></svg>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4" style="color: var(--text-primary);">KURUMSAL WEB GELİŞTİRME</h4>
+                        <p class="mb-6" style="color: var(--text-secondary);">Yüksek hızlı, modern ve kurumsal standartlara uygun web siteleri ve güvenli yönetim panelleri.</p>
+                        <ul class="space-y-2 text-sm pt-4" style="color: var(--text-secondary); border-top: 1px solid var(--border-color);">
+                            <li><span class="text-corporate-accent font-semibold">&bull; </span> %100 Mobil Uyumlu Tasarım</li>
+                            <li><span class="text-corporate-accent font-semibold">&bull; </span> Performans ve SEO Optimizasyonu</li>
+                            <li><span class="text-corporate-accent font-semibold">&bull; </span> Güvenlik Protokolleri</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hizmet 2: Discord Bot Geliştirme -->
+                    <div class="section-card p-6 md:p-8">
+                        <div class="text-corporate-accent mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M20 15h2"/><path d="M15 4h1"/><path d="M15 20h1"/><path d="M4 15V14"/><path d="M20 15V14"/><path d="M8 4h1"/><path d="M8 20h1"/><path d="M8 2v2"/><path d="M8 20v2"/><path d="M2 8h2"/><path d="M20 8h2"/><path d="M4 8V9"/><path d="M20 8V9"/></svg>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4" style="color: var(--text-primary);">GELİŞMİŞ OTOMASYON YAZILIMI</h4>
+                        <p class="mb-6" style="color: var(--text-secondary);">Topluluğunuzu daha verimli yönetmek için güçlü, sıfırdan yazılmış Discord ve oyun içi bot sistemleri.</p>
+                         <ul class="space-y-2 text-sm pt-4" style="color: var(--text-secondary); border-top: 1px solid var(--border-color);">
+                            <li><span class="text-corporate-accent font-semibold">&bull; </span> Veri Güvenliği Odaklı Kodlama</li>
+                            <li><span class="text-corporate-accent font-semibold">&bull; </span> Özelleştirilmiş API Entegrasyonları</li>
+                            <li><span class="text-corporate-accent font-semibold">&bull; </span> Hata Takibi ve Raporlama</li>
+                        </ul>
+                    </div>
+
+                    <!-- Hizmet 3: Grafik Tasarım -->
+                    <div class="section-card p-6 md:p-8">
+                        <div class="text-corporate-accent mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brush"><path d="M14.5 10c.8-.8 1.9-1.2 3.1-1.2h0c2.5 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5h-10c-1.3 0-2.5-.5-3.5-1.5l-2 2h-1c-.6 0-1-.4-1-1v-1l2-2c1.4-1.4 3.1-2 5-2h1c.8 0 1.5-.3 2.1-.9l4-4z"/></svg>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4" style="color: var(--text-primary);">KURUMSAL KİMLİK & GRAFİK</h4>
+                        <p class="mb-6" style="color: var(--text-secondary);">Markanızın değerini yansıtan profesyonel logolar, bannerlar ve oyun içi kullanıcı arayüzü (UI/UX) tasarımları.</p>
+                         <ul class="space-y-2 text-sm pt-4" style="color: var(--text-secondary); border-top: 1px solid var(--border-color);">
+                            <li><span class="text-corporate-accent font-semibold">&bull; </span> Vektörel ve Yüksek Çözünürlüklü Logolar</li>
+                            <li><span class="text-corporate-accent font-semibold">&bull; </span> Kullanıcı Odaklı UI/UX Tasarımı</li>
+                            <li><span class="text-corporate-accent font-semibold">&bull; </span> Marka Kılavuzu Oluşturma</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- Fiyatlandırma Section: Dinamik Zemin (GÜNCELLENMİŞ) -->
+        <section id="fiyatlandirma" class="py-20 md:py-32 section-secondary-bg">
+             <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-base font-bold text-center mb-2 text-corporate-accent uppercase tracking-widest">Yatırımınız</h2>
+                <h3 class="text-4xl md:text-5xl font-extrabold text-center mb-16" style="color: var(--text-primary);">
+                    WEB GELİŞTİRME PAKETLERİ
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Paket 1: BAŞLANGIÇ -->
+                    <div class="section-card p-8 text-center hover:shadow-2xl">
+                        <h4 class="text-2xl font-bold mb-2" style="color: var(--text-primary);">BAŞLANGIÇ</h4>
+                        <p class="mb-6" style="color: var(--text-secondary);">Küçük projeler ve hızlı tanıtım siteleri için ideal.</p>
+                        
+                        <div class="mb-8">
+                            <!-- İNDİRİM UYGULANDI: 999 ₺ -> 949 ₺ -->
+                            <span class="text-5xl font-extrabold text-corporate-accent">199 ₺</span>
+                            <span class="text-xl" style="color: var(--text-secondary);"> / Tek Seferlik</span>
+                        </div>
+                        
+                        <div class="space-y-3 mb-8 text-left font-medium" style="color: var(--text-primary);">
+                            <!-- Başlangıç Paketi Özellikleri -->
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Tek Sayfalık Web Yapısı</div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> %100 Mobil Uyumluluk</div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Temel SEO Optimizasyonu</div>
+                            <div class="flex items-center text-red-600"><span class="font-bold mr-2">&#10007;</span> Yönetim Paneli (Admin)</div>
+                            <div class="flex items-center text-red-600"><span class="font-bold mr-2">&#10007;</span> Gelişmiş API Entegrasyonu</div>
+                            <!-- İFADE GÜNCELLENDİ -->
+                            <div class="flex items-center text-red-600"><span class="font-bold mr-2">&#10007;</span> Temel Kurumsal Kimlik Desteği</div>
+                            <div class="flex items-center text-red-600"><span class="font-bold mr-2">&#10007;</span> Özel Veritabanı Kurulumu</div>
+                            <div class="flex items-center"><span class="text-corporate-accent font-bold mr-2">&#9888;</span> 1 Adet Ücretsiz Revizyon</div>
+                        </div>
+
+                        <a href="#iletisim" class="btn-cta block py-3 rounded-lg"
+                           style="border: 1px solid var(--border-color); color: var(--text-primary); background-color: var(--bg-secondary);">
+                            Hemen Başlayın
+                        </a>
+                    </div>
+
+                    <!-- Paket 2: PROFESYONEL (Vurgulu) -->
+                    <div class="section-card p-8 text-center border-corporate-accent border-4 shadow-2xl transform hover:scale-[1.02] transition duration-400"
+                         style="box-shadow: 0 15px 30px rgba(24, 119, 242, 0.2); border-color: var(--accent-color);">
+                        <h4 class="text-2xl font-bold text-white mb-2 py-1 rounded-t-lg -mx-8" style="background-color: var(--accent-color);">
+                            <span class="text-white text-sm font-light block">EN POPÜLER</span>
+                            PROFESYONEL
+                        </h4>
+                        <p class="mb-6 mt-4" style="color: var(--text-secondary);">Orta ölçekli sunucular ve gelişmiş yönetim ihtiyaçları için.</p>
+                        
+                        <div class="mb-8">
+                            <!-- İNDİRİM UYGULANDI: 2.499 ₺ -> 2.449 ₺ -->
+                            <span class="text-5xl font-extrabold text-corporate-accent">650 ₺</span>
+                            <span class="text-xl" style="color: var(--text-secondary);"> / Tek Seferlik</span>
+                        </div>
+                        
+                        <div class="space-y-3 mb-8 text-left font-medium" style="color: var(--text-primary);">
+                             <!-- Profesyonel Paketi Özellikleri -->
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Çok Sayfalı Web Yapısı (5 Sayfa)</div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> <span style="font-weight: bold;">Özel Admin Yönetim Paneli</span></div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Gelişmiş Performans & SEO</div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Discord API Entegrasyonu</div>
+                            <!-- İFADE GÜNCELLENDİ -->
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Temel Kurumsal Kimlik Desteği</div>
+                            <div class="flex items-center text-red-600"><span class="font-bold mr-2">&#10007;</span> Özel Veritabanı Kurulumu</div>
+                            <div class="flex items-center text-red-600"><span class="font-bold mr-2">&#10007;</span> Kapsamlı Kurumsal Kimlik</div>
+                            <div class="flex items-center"><span class="text-corporate-accent font-bold mr-2">&#9888;</span> 3 Adet Ücretsiz Revizyon</div>
+                        </div>
+
+                        <a href="#iletisim" class="btn-cta block text-white py-3 rounded-lg shadow-lg hover-corporate-accent" 
+                           style="background-color: var(--accent-color); color: var(--bg-primary); box-shadow: 0 10px 15px -3px rgba(24, 119, 242, 0.4);">
+                            Profesyonel Paketi Seçin
+                        </a>
+                    </div>
+
+                    <!-- Paket 3: KURUMSAL -->
+                    <div class="section-card p-8 text-center hover:shadow-2xl">
+                        <h4 class="text-2xl font-bold mb-2" style="color: var(--text-primary);">KURUMSAL</h4>
+                        <p class="mb-6" style="color: var(--text-secondary);">Büyük projeler, oyun stüdyoları ve özel entegrasyonlar için.</p>
+                        
+                        <div class="mb-8">
+                            <span class="text-5xl font-extrabold text-corporate-accent">ÖZEL TEKLİF</span>
+                            <span class="text-xl" style="color: var(--text-secondary);"> / İhtiyaca Yönelik</span>
+                        </div>
+                        
+                        <div class="space-y-3 mb-8 text-left font-medium" style="color: var(--text-primary);">
+                             <!-- Kurumsal Paketi Özellikleri -->
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Sınırsız Sayfa Yapısı</div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> <span style="font-weight: bold;">Tam Yetkili Yönetim Paneli</span></div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Üst Düzey Güvenlik & Performans</div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Gelişmiş API & Bot Entegrasyonu</div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> Tam Kurumsal Kimlik Paketi</div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> <span style="font-weight: bold;">Özel Veritabanı Kurulumu</span></div>
+                            <div class="flex items-center"><span class="text-green-500 font-bold mr-2">&#10003;</span> 1 Yıl Ücretsiz Bakım</div>
+                            <div class="flex items-center"><span class="text-corporate-accent font-bold mr-2">&#9888;</span> Sınırsız Revizyon</div>
+                        </div>
+
+                        <a href="#iletisim" class="btn-cta block py-3 rounded-lg"
+                           style="border: 1px solid var(--border-color); color: var(--text-primary); background-color: var(--bg-secondary);">
+                            Detaylı Görüşme
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Neden Biz Section: Dinamik Zemin -->
+        <section id="nedenbiz" class="py-20 md:py-32 section-secondary-bg">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-base font-bold text-center mb-2 text-corporate-accent uppercase tracking-widest">Neden Biz?</h2>
+                <h3 class="text-4xl md:text-5xl font-extrabold text-center mb-16" style="color: var(--text-primary);">
+                    STRATEJİK İŞ ORTAĞINIZ
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    
+                    <!-- Avantaj Kartı 1 -->
+                    <div class="p-6 section-card" style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+                        <div class="text-4xl font-extrabold text-corporate-accent mb-2">01</div>
+                        <h4 class="text-xl font-semibold mb-1" style="color: var(--text-primary);">Sektör Deneyimi</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">Oyun topluluklarının dinamiklerini anlayan tecrübeli bir ekiple çalışın.</p>
+                    </div>
+
+                    <!-- Avantaj Kartı 2 -->
+                    <div class="p-6 section-card" style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+                        <div class="text-4xl font-extrabold text-corporate-accent mb-2">02</div>
+                        <h4 class="text-xl font-semibold mb-1" style="color: var(--text-primary);">Yüksek Etki</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">Yaptığımız her işte, projenizin marka değerini ve topluluk katılımını maksimuma çıkarırız.</p>
+                    </div>
+
+                    <!-- Avantaj Kartı 3 -->
+                    <div class="p-6 section-card" style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+                        <div class="text-4xl font-extrabold text-corporate-accent mb-2">03</div>
+                        <h4 class="text-xl font-semibold mb-1" style="color: var(--text-primary);">Şeffaf Süreç</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">Proje başlangıcından teslimata kadar tüm süreçleri şeffaflıkla yönetir, sürekli geri bildirim alırız.</p>
+                    </div>
+
+                    <!-- Avantaj Kartı 4 -->
+                    <div class="p-6 section-card" style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+                        <div class="text-4xl font-extrabold text-corporate-accent mb-2">04</div>
+                        <h4 class="text-xl font-semibold mb-1" style="color: var(--text-primary);">Uzun Vadeli Destek</h4>
+                        <p class="text-sm" style="color: var(--text-secondary);">Teslimat sonrası teknik destek ve bakım ile iş ortağınız olmaya devam ederiz.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim / CTA Section: Dinamik Zemin (GERİ GELDİ) -->
+        <section id="iletisim" class="py-20 md:py-32 text-center" style="background-color: var(--bg-primary);">
+            <div class="max-w-4xl mx-auto px-4 p-10 section-card">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4" style="color: var(--text-primary);">
+                    RESMİ TEKLİF İÇİN <span class="text-corporate-accent">BİZE ULAŞIN</span>
+                </h2>
+                <p class="text-xl mb-10" style="color: var(--text-secondary);">
+                    Proje detaylarınızı öğrenerek size özel, kurumsal fiyatlandırmayı hazırlayabiliriz.
+                </p>
+
+                <a href="https://discord.gg/XJ249vBUBZ" target="_blank" class="btn-cta inline-block mt-8 bg-corporate-accent text-white text-2xl font-extrabold py-4 px-12 rounded-lg shadow-xl shadow-corporate-accent/30" style="background-color: var(--accent-color); color: var(--bg-primary);">
+                    DISCORD ÜZERİNDEN BAŞVURUN
+                </a>
+                <p class="text-sm mt-4" style="color: var(--text-secondary);">Tüm resmi görüşmeler Discord veya e-posta üzerinden yapılır.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 mt-12 border-t transition duration-400"
+            style="background-color: var(--bg-secondary); border-color: var(--border-color);">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm" style="color: var(--text-secondary);">
+                &copy; 2025 Fynor CODE. Tüm Hakları Saklıdır. | Kurumsal Dijital Çözümler.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Theme Toggle -->
+    <script>
+        const body = document.body;
+        const toggleButton = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+
+        /**
+         * Temayı kaydeder ve uygular.
+         * @param {boolean} isDarkMode - Koyu modun açık olup olmadığı.
+         */
+        function applyTheme(isDarkMode) {
+            if (isDarkMode) {
+                body.classList.add('dark-mode');
+                moonIcon.classList.add('hidden');
+                sunIcon.classList.remove('hidden');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                moonIcon.classList.remove('hidden');
+                sunIcon.classList.add('hidden');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        /**
+         * Sayfa yüklendiğinde veya tema değiştirildiğinde çalışır.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // LocalStorage'dan tema tercihi alınıyor. Varsayılan: light
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            
+            // Kaydedilen temayı uygula
+            applyTheme(savedTheme === 'dark');
+
+            // Tema değiştirme butonuna dinleyici ekle
+            toggleButton.addEventListener('click', () => {
+                const isCurrentlyDark = body.classList.contains('dark-mode');
+                applyTheme(!isCurrentlyDark);
+            });
+        });
+
+    </script>
+</body>
+</html>
